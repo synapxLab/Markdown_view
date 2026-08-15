@@ -1,0 +1,70 @@
+{
+  "name": "@synapxlab/markdown-view",
+  "version": "0.1.0",
+  "description": "Zero-dependency Markdown renderer for the browser — GFM + syntax highlighting, KaTeX math and Mermaid diagrams via optional peers. TypeScript + SCSS.",
+  "type": "module",
+  "main":   "./dist/markdown-view.umd.cjs",
+  "module": "./dist/markdown-view.es.js",
+  "types":  "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import":  "./dist/markdown-view.es.js",
+      "require": "./dist/markdown-view.umd.cjs",
+      "types":   "./dist/index.d.ts"
+    },
+    "./style": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "scripts": {
+    "dev":       "vite",
+    "build":     "vite build",
+    "build:lib": "tsc --noEmit && vite build --config vite.lib.config.ts && tsc --declaration --emitDeclarationOnly --outDir dist",
+    "preview":   "vite preview",
+    "tsc":       "tsc --noEmit"
+  },
+  "keywords": [
+    "markdown",
+    "gfm",
+    "renderer",
+    "parser",
+    "html",
+    "katex",
+    "mermaid",
+    "syntax-highlighting",
+    "typescript",
+    "zero-dependency"
+  ],
+  "author": "synapxLab",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/synapxLab/Markdown_view"
+  },
+  "bugs": {
+    "url": "https://github.com/synapxLab/Markdown_view/issues"
+  },
+  "homepage": "https://github.com/synapxLab/Markdown_view#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "katex": ">=0.16.0",
+    "mermaid": ">=10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "katex":   { "optional": true },
+    "mermaid": { "optional": true }
+  },
+  "devDependencies": {
+    "sass":       "^1.77.0",
+    "typescript": "^5.4.5",
+    "vite":       "^5.2.0"
+  }
+}

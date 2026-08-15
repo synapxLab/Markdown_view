@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@synapxlab/markdown-view — démo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+    header { padding: 14px 20px; background: #0f172a; color: #e2e8f0; }
+    header h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+    header span { color: #64748b; font-size: .8rem; }
+    .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; height: calc(100vh - 50px); }
+    textarea {
+      border: none; border-right: 1px solid #e5e7eb; padding: 20px;
+      font-family: ui-monospace, 'Courier New', monospace; font-size: .85rem;
+      line-height: 1.6; resize: none; outline: none; color: #1f2937;
+    }
+    .preview { padding: 24px 28px; overflow-y: auto; }
+    @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; height: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>@synapxlab/markdown-view <span>— aperçu en direct (KaTeX/Mermaid actifs si présents)</span></h1>
+  </header>
+  <div class="wrap">
+    <textarea id="src" spellcheck="false"></textarea>
+    <div class="preview markdown-view" id="out"></div>
+  </div>
+
+  <script type="module">
+    import { MarkdownView } from './src/index.ts';
+
+    const demo = `# Markdown enrichi
+
+Un rendu **complet** avec _emphase_, ~~barré~~, \`code inline\` et [liens](https://synapx.fr).
+
+## Liste de tâches
+- [x] Parser GFM maison
+- [x] Coloration syntaxique
+- [ ] Écrire la doc (déléguée à Codex)
+
+## Table
+
+| Fonction | Statut |
+|:--------:|-------:|
+| Parse    | OK     |
+| Enrich   | OK     |
+
+## Code
+
+\`\`\`js
+function greet(name) {
+  // salutation
+  return \`Bonjour \${name}\`;
+}
+\`\`\`
+
+## Maths
+
+Inline : $E = mc^2$ — et en bloc :
+
+$$\\int_0^\\infty e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}$$
+
+## Diagramme
+
+\`\`\`mermaid
+graph LR
+  A[Markdown] --> B[Parser]
+  B --> C[Enrich]
+  C --> D[HTML rendu]
+\`\`\`
+
+> Citation : le but, c'est le **preview**.
+`;
+
+    const src = document.getElementById('src');
+    const out = document.getElementById('out');
+    src.value = demo;
+    MarkdownView.preview(out, { source: src });
+  </script>
+</body>
+</html>
